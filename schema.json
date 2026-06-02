@@ -1,0 +1,17 @@
+{
+  "$comment": "Project summary: Event payload schema used by the CyberSentinel hybrid IDS demo for Blue Team API ingestion.",
+  "type": "object",
+  "required": ["event_id", "timestamp", "features"],
+  "properties": {
+    "event_id": { "type": "string" },
+    "timestamp": { "type": "string" },
+    "scenario_id": { "type": ["string", "null"] },
+    "source": { "type": ["string", "null"] },
+    "label": { "type": ["string", "null"] },
+    "features": {
+      "type": "object",
+      "description": "Key/value map of CIC-IDS feature columns (excluding Label)."
+    }
+  }
+}
+

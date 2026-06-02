@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Project summary: Dashboard UI for visualizing live hybrid IDS outputs from the Blue Team API. -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSentinel Autonomous Defense</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    
+    <div class="dashboard-container">
+        
+        <header class="header">
+            <div class="brand">
+                <div class="logo-shield">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h1>CyberSentinel</h1>
+                <span class="live-badge"><span class="dot"></span> LIVE</span>
+            </div>
+            
+            <div class="system-status">
+                <div class="status-item">
+                    <span class="label">Autoencoder Threshold</span>
+                    <span class="value" id="val-threshold">0.000</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Defense Subsystem</span>
+                    <span class="value text-green">ARMED</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="metrics-grid">
+            <div class="metric-card glass">
+                <div class="metric-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/></svg></div>
+                <h3>Packets Analyzed</h3>
+                <div class="metric-value" id="val-total">0</div>
+            </div>
+            <div class="metric-card glass">
+                <div class="metric-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3>Threats Caught</h3>
+                <div class="metric-value" id="val-threats">0</div>
+            </div>
+            <div class="metric-card glass">
+                <div class="metric-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+                <h3>Zero-Day Suspicion</h3>
+                <div class="metric-value" id="val-anomaly-rate">0%</div>
+            </div>
+            <div class="metric-card glass">
+                <div class="metric-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                <h3>System Health</h3>
+                <div class="metric-value" id="val-health">100%</div>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <div class="chart-section glass">
+                <div class="section-header">
+                    <h2>Live Reconstruction Error (MSE)</h2>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="color-box" style="background:#0ea5e9;"></span> Normal Traffic</span>
+                        <span class="legend-item"><span class="color-box" style="background:#ef4444;"></span> Anomalies</span>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="reconChart"></canvas>
+                </div>
+            </div>
+
+            <div class="feed-section glass">
+                <div class="section-header">
+                    <h2>Intrusion Log</h2>
+                </div>
+                <div class="feed-header">
+                    <span>Time</span>
+                    <span>Scenario</span>
+                    <span>MSE</span>
+                    <span>Risk Score</span>
+                    <span>Status</span>
+                </div>
+                <div class="feed-list" id="event-feed">
+                    <!-- Events will be injected here via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

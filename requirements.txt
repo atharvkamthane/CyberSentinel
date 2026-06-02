@@ -1,0 +1,10 @@
+# Project dependencies: required packages for training, serving, replay, and dashboard-backed demo execution.
+pandas
+numpy
+scikit-learn
+joblib
+tensorflow-cpu
+fastapi
+uvicorn
+requests
+pydantic
